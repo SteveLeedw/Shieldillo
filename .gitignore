@@ -1,0 +1,19 @@
+# Build output
+bin/*.exe
+bin/*.pdb
+build-log.txt
+sign.cmd
+
+# Test output written by the *.cmd helpers
+*-result.txt
+*-done.txt
+*-sample.txt
+*-sample.html
+*-sample.csv
+font-test.png
+track-test-work/
+ui-shots/
+__pycache__/
+
+# The feedback destination is set per distribution, not in the source tree
+bin/config/feedback-to.txt

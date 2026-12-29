@@ -1,0 +1,49 @@
+﻿# 보안 프로그램으로 분류할 이름·게시자 키워드입니다. 한 줄에 하나씩, 포함되면 일치로 봅니다(대소문자 무시).
+# 은행·공공기관 사이트가 설치시키는 프로그램 위주의 기본 목록이며, 직접 추가·삭제할 수 있습니다.
+nProtect
+INCA Internet
+TouchEn
+RaonSecure
+라온시큐어
+AhnLab Safe Transaction
+ASTx
+Veraport
+Wizvera
+위즈베라
+Delfino
+MagicLine
+Dreamsecurity
+드림시큐리티
+INISAFE
+CrossWeb
+Initech
+이니텍
+IPinside
+Interezen
+인터리젠
+AnySign
+XecureWeb
+SoftForum
+소프트포럼
+KeySharp
+UniSign
+CrossCert
+한국전자인증
+SoftCamp
+소프트캠프
+Secure KeyStroke
+Markany
+마크애니
+ePageSafer
+Fasoo
+파수
+KSCertRelay
+SignKorea
+VestCert
+Yessign
+TrustNet
+nxKey
+IPLogic
+키보드보안
+공인인증
+공동인증

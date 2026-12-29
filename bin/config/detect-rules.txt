@@ -1,0 +1,49 @@
+﻿# 자체 탐지 규칙입니다. 한 줄에 규칙 하나, #은 주석입니다. 메모장으로 고칠 수 있습니다.
+# 형식:  이름 | 점수 | 대상 | 조건 | 패턴 ;; 패턴 ;; …
+#   점수   일치하면 더할 점수(1~100). 합계 70점 이상 위험, 30점 이상 주의입니다.
+#   대상   script(스크립트 파일), lnk(바로 가기), cmd(자동 실행·프로세스의 명령줄), pe(실행 파일),
+#          pe-unsigned(유효한 서명이 없는 실행 파일), any(모든 파일·명령줄). 쉼표로 여러 개.
+#   조건   all(모든 묶음 일치), any(하나라도 일치), 숫자(그 수 이상의 묶음 일치)
+#   패턴   ;; 로 묶음을 나누고, 묶음 안에서 || 로 대안을 나눕니다. 대소문자는 구분하지 않습니다.
+#          패턴 앞뒤의 공백은 <sp> 로 적습니다. 영문·숫자·기호만 쓸 수 있습니다.
+# 이 규칙은 백신의 진단 데이터베이스가 아닙니다. 악성코드가 흔히 쓰는 수법의 흔적을 찾는 것이라
+# 관리 도구나 설치 스크립트도 걸릴 수 있습니다. 판정은 근거를 보고 직접 확인하세요.
+
+# ----- 내려받아 실행 -----
+스크립트로 파일을 내려받아 바로 실행 | 40 | script,cmd,lnk | all | downloadstring||downloadfile||downloaddata||invoke-webrequest||start-bitstransfer||net.webclient ;; iex||invoke-expression||start-process||invoke-item
+certutil로 파일 내려받기·풀기 | 30 | script,cmd,lnk | all | certutil ;; -urlcache||/urlcache||-decode||/decode
+bitsadmin으로 파일 내려받기 | 25 | script,cmd,lnk | all | bitsadmin ;; /transfer
+mshta로 원격·내장 스크립트 실행 | 40 | script,cmd,lnk | all | mshta ;; http://||https://||javascript:||vbscript:
+regsvr32로 원격 스크립트 실행 | 40 | script,cmd,lnk | all | regsvr32 ;; /i:http||scrobj.dll
+rundll32로 스크립트 실행 | 45 | script,cmd,lnk | all | rundll32 ;; javascript:||vbscript:||runhtmlapplication
+창을 숨기고 실행 정책을 우회하는 PowerShell | 15 | script,cmd,lnk | all | powershell||pwsh ;; -w<sp>hidden||-windowstyle<sp>hidden||-win<sp>hidden ;; -ep<sp>bypass||-executionpolicy<sp>bypass||-exec<sp>bypass||-nop
+스크립트 실행기로 내려받아 실행(VBS·JS 드로퍼) | 35 | script | all | wscript.shell||shell.application ;; xmlhttp||winhttprequest||adodb.stream ;; .run||.exec||shellexecute
+난독화한 JScript | 30 | script | all | eval( ;; fromcharcode ;; activexobject
+바로 가기로 스크립트 실행기 호출 | 40 | lnk | all | powershell||mshta||wscript||cscript||regsvr32||rundll32||cmd.exe ;; http://||https://||<sp>-enc||-w<sp>hidden||-windowstyle<sp>hidden||frombase64string||iex<sp>
+
+# ----- 보안 기능 끄기 -----
+Microsoft Defender 보호 끄기 | 45 | script,cmd,lnk | all | set-mppreference ;; -disablerealtimemonitoring||-disableioavprotection||-disablebehaviormonitoring||-disablescriptscanning
+Microsoft Defender 검사 제외 추가 | 30 | script,cmd,lnk | all | add-mppreference ;; -exclusionpath||-exclusionprocess||-exclusionextension
+레지스트리로 백신 끄기 | 40 | script,cmd,lnk | any | disableantispyware||disableantivirus
+방화벽 끄기 | 35 | script,cmd,lnk | all | netsh ;; advfirewall||firewall ;; state<sp>off||opmode<sp>disable||opmode<sp>mode=disable
+사용자 계정 컨트롤(UAC) 끄기 | 35 | script,cmd,lnk | all | enablelua ;; /d<sp>0||-value<sp>0
+이벤트 로그 지우기 | 30 | script,cmd,lnk | any | wevtutil<sp>cl<sp>||wevtutil.exe<sp>cl<sp>||wevtutil<sp>clear-log||clear-eventlog
+
+# ----- 랜섬웨어 수법 -----
+복구용 백업(섀도 복사본) 삭제 | 50 | script,cmd,lnk,pe-unsigned | any | vssadmin<sp>delete<sp>shadows||vssadmin.exe<sp>delete<sp>shadows||shadowcopy<sp>delete||wbadmin<sp>delete<sp>catalog||delete<sp>systemstatebackup
+Windows 복구 기능 끄기 | 45 | script,cmd,lnk,pe-unsigned | all | bcdedit ;; recoveryenabled<sp>no||bootstatuspolicy<sp>ignoreallfailures
+
+# ----- 자동 실행 등록 -----
+스크립트로 자동 실행 등록 | 15 | script,lnk | all | reg<sp>add||new-itemproperty||set-itemproperty ;; currentversion\run
+
+# ----- 서명 없는 실행 파일의 수상한 기능 조합 -----
+다른 프로세스에 코드 주입(API 조합) | 20 | pe-unsigned | all | virtualallocex ;; writeprocessmemory ;; createremotethread||ntcreatethreadex||queueuserapc||rtlcreateuserthread
+프로세스 바꿔치기(API 조합) | 25 | pe-unsigned | all | ntunmapviewofsection||zwunmapviewofsection ;; writeprocessmemory ;; resumethread ;; setthreadcontext
+키 입력 가로채기(API 조합) | 15 | pe-unsigned | 3 | getasynckeystate ;; setwindowshookex ;; getkeyboardstate ;; getforegroundwindow ;; getwindowtext
+브라우저에 저장된 비밀번호 접근 | 30 | pe-unsigned,script | all | login<sp>data ;; user<sp>data ;; cryptunprotectdata||os_crypt||encrypted_key
+메신저 토큰 탈취 흔적 | 35 | pe-unsigned,script | all | discord ;; leveldb ;; api/webhooks
+
+# ----- 채굴·해킹 도구 -----
+가상화폐 채굴 풀 접속 주소 | 45 | any | any | stratum+tcp://||stratum+ssl://||stratum2+tcp://
+가상화폐 채굴 프로그램 흔적 | 30 | pe-unsigned,script,cmd | 2 | xmrig ;; --donate-level ;; randomx||cryptonight ;; --coin||--algo
+계정 정보 탈취 도구 흔적 | 60 | any | any | sekurlsa::||lsadump::||invoke-mimikatz||kerberos::ptt

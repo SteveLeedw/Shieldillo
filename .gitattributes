@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte (the .cmd and config files need CRLF, the C# files use LF).
+* -text

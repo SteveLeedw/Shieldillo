@@ -14,12 +14,14 @@
   <img src="https://img.shields.io/badge/status-pre--release-f5b301" alt="pre-release">
   <img src="https://img.shields.io/badge/language-C%23%20%C2%B7%20.NET%20Framework%204.8-512bd4" alt="C# · .NET Framework 4.8">
   <img src="https://img.shields.io/badge/UI-English%20%C2%B7%20%ED%95%9C%EA%B5%AD%EC%96%B4-2ea44f" alt="English · 한국어">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>
 
 <p align="center">
   <a href="https://github.com/SteveLeedw/Shieldillo/releases"><b>Download</b></a> ·
   <a href="#before-you-download">Before you download</a> ·
   <a href="#how-it-is-built">How it is built</a> ·
+  <a href="#build-it-yourself">Build it yourself</a> ·
   <a href="#feedback">Feedback</a> ·
   <a href="#한국어">한국어</a>
 </p>
@@ -29,7 +31,7 @@
   <br><sub>Overview page with sample data</sub>
 </p>
 
-Shieldillo is **not an antivirus**. Keep your antivirus on; Shieldillo works next to it. This is a **pre-release test build**, and we are looking for people to try it and tell us what was confusing.
+Shieldillo is **not an antivirus**. Keep your antivirus on; Shieldillo works next to it. This is a **pre-release test build**, and we are looking for people to try it and tell us what was confusing. The full source is in this repository under the MIT license.
 
 ## Why use it
 
@@ -51,11 +53,13 @@ An antivirus blocks known malware. It does not tell you that Remote Desktop is o
 
 ## Quick start
 
-1. Download `Shieldillo-0.19.1.zip` from [Releases](https://github.com/SteveLeedw/Shieldillo/releases).
+1. Download `Shieldillo-0.19.2.zip` from [Releases](https://github.com/SteveLeedw/Shieldillo/releases/latest).
 2. Unzip it and run `Shieldillo.exe`. There is no installer.
 3. Press **Quick scan** (1–3 minutes), then **Review one by one**.
 
-Requirements: Windows 10 or 11. .NET Framework 4.8 is already part of Windows. The UI language can be switched on the Environment page.
+Requirements: Windows 10 or 11. .NET Framework 4.8 is already part of Windows. Switch between English and 한국어 with the language button at the bottom of the left menu.
+
+Prefer not to run a downloaded `.exe`? [Build it yourself](#build-it-yourself) from the source in about a minute.
 
 ## Before you download
 
@@ -63,14 +67,15 @@ Requirements: Windows 10 or 11. .NET Framework 4.8 is already part of Windows. T
 
 - Your browser may warn that the file "isn't commonly downloaded".
 - On first run Windows shows "Windows protected your PC". Click **More info** → **Run anyway**.
-- **Some antivirus engines flag it as malicious. This is a false positive.** On VirusTotal (2026-12-29), 9–10 of 65 engines flagged it; Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro and Malwarebytes did not.
+- **Some antivirus engines flag it as malicious. This is a false positive.** On VirusTotal (2026-12-29, version 0.19.1), 9–10 of 65 engines flagged it; Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro and Malwarebytes did not. Version 0.19.2 changes only a few lines of UI code and has not been scanned separately.
 
 <details>
 <summary>Which engines flag it, and why</summary>
 
 - Seven of the engines share the BitDefender engine (BitDefender, ALYac, Emsisoft, GData, VIPRE, eScan, Arcabit) and report the same generic name, `Gen:Variant.Yogi`. The others are VBA32, Tamiza and CTX.
 - These are "looks like this family" verdicts, not a match for a specific piece of malware. The likely reason: an unsigned program that reads Microsoft Defender settings and browser profiles looks suspicious to a generic model, and that is exactly what a security check tool has to do.
-- [VirusTotal report for the zip](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- [VirusTotal report for the 0.19.1 zip](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- The source is here, so you can read what the program does or build the `.exe` yourself.
 - Code signing and false-positive reports to the vendors are on the roadmap.
 
 </details>
@@ -79,7 +84,7 @@ Requirements: Windows 10 or 11. .NET Framework 4.8 is already part of Windows. T
 
 ## What it does not do
 
-- **Sends nothing by itself.** Feedback leaves your PC only when you paste and submit it yourself.
+- **Sends nothing by itself.** Feedback leaves your PC only when you paste and submit it yourself. The only code that talks to the internet is [`src/Windows/HashLookupHttp.cs`](src/Windows/HashLookupHttp.cs), an optional hash reputation lookup that is off by default and runs only when you press the button and confirm.
 - **Read-only scans.** Nothing is changed unless you press a button.
 - **No drivers, no hooks, no hidden scripts, no self-protection.**
 - **No personal details in logs.** File names, folders, user name, PC name and found numbers are never written to the usage log or the feedback text.
@@ -104,7 +109,50 @@ Design choices worth knowing:
 - **The UI checks itself.** `--ui-check` renders every page in both languages (optionally at a simulated display scale) and reports clipped text or overlapping controls.
 - **The usage log is local and readable**: one line per event (`time|session|kind|name|values`), using only the program's own page and button names. Turn it off on the Environment page and the file is deleted.
 
-The source code is not published yet. Publishing it is planned once the test round is done.
+### Where to start reading
+
+| If you want to see… | Open |
+|---|---|
+| How a finding becomes a score | [`src/Core/AuditRules.cs`](src/Core/AuditRules.cs), [`src/Engine/Auditor.cs`](src/Engine/Auditor.cs) |
+| What the file scanner looks for | [`bin/config/detect-rules.txt`](bin/config/detect-rules.txt), [`src/Core/Heuristics.cs`](src/Core/Heuristics.cs), [`src/Engine/Scanner.cs`](src/Engine/Scanner.cs) |
+| How personal data is recognised and masked | [`src/Core/PiiRules.cs`](src/Core/PiiRules.cs), [`src/Core/DocText.cs`](src/Core/DocText.cs) |
+| How a fix is applied and undone | [`src/Core/SettingFix.cs`](src/Core/SettingFix.cs), [`src/Engine/Remedy.cs`](src/Engine/Remedy.cs), [`src/Engine/ActionCenter.cs`](src/Engine/ActionCenter.cs) |
+| What the real-time watch does | [`src/Engine/Guard.cs`](src/Engine/Guard.cs), [`src/Core/PiiTrack.cs`](src/Core/PiiTrack.cs) |
+| What goes into the usage log and the feedback text | [`src/Core/UsageLog.cs`](src/Core/UsageLog.cs), [`src/Core/Feedback.cs`](src/Core/Feedback.cs) |
+| The tests | [`src/App/SelfTest.cs`](src/App/SelfTest.cs) to `SelfTest9.cs` |
+| The UI | [`src/App/MainForm.cs`](src/App/MainForm.cs) and the `MainForm.*.cs` pages, [`src/App/Theme.cs`](src/App/Theme.cs) |
+
+Two things that may look odd at first:
+
+- [`src/Core/DefaultRules.cs`](src/Core/DefaultRules.cs) holds the default detection rules as Base64. The readable text is [`bin/config/detect-rules.txt`](bin/config/detect-rules.txt). The rules name commands that malware uses, and if they sat in the `.exe` as plain text the scanner would flag its own file.
+- Code comments and test names are in Korean. The UI strings are Korean in the code and are translated through the table in [`src/Core/I18n.Strings.cs`](src/Core/I18n.Strings.cs).
+
+## Build it yourself
+
+You need Windows 10 or 11 and nothing else. The C# compiler (`csc.exe`) that ships with .NET Framework 4.x is enough; Visual Studio is not required.
+
+```bat
+git clone https://github.com/SteveLeedw/Shieldillo.git
+cd Shieldillo
+build.cmd
+```
+
+`build.cmd` writes `bin\Shieldillo.exe` next to the `bin\config` folder. Then:
+
+| Command | What it does |
+|---|---|
+| `run.cmd` | Builds if needed and starts the program |
+| `selftest.cmd` | Builds, runs the built-in self-tests and opens the result |
+| `action-test.cmd` | Undo-center test: quarantines and restores a harmless temp file, allows and un-allows, turns a made-up startup entry off and on |
+| `track-test.cmd` | Move-tracking test with made-up documents in a work folder |
+| `pii-test.cmd` | Scans the made-up documents in `pii-test` |
+| `ui-check.cmd` | Renders every page in both languages and reports layout problems |
+
+A build of your own will not have the same SHA-256 as the release file, because the compiler stamps each build.
+
+To try the UI without touching your real settings and records: `bin\Shieldillo.exe --data C:\some\empty\folder`.
+
+Contributions are welcome. Open an [issue](https://github.com/SteveLeedw/Shieldillo/issues) first for anything larger than a small fix. Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Roadmap
 
@@ -112,20 +160,20 @@ The source code is not published yet. Publishing it is planned once the test rou
 - Administrator-rights fixes tested in a virtual machine (see below)
 - Windows 10 and English-language Windows test passes
 - Lower memory use during the first personal-data inventory
-- Source release
 
 ## What has and has not been verified
 
-**Verified** (0.19.1 on a Windows 11 laptop running AhnLab V3; up to 0.18.0 also on a Windows 11 PC running Microsoft Defender)
+**Verified** (0.19.2 on a Windows 11 laptop running AhnLab V3; up to 0.18.0 also on a Windows 11 PC running Microsoft Defender)
 
 - 611 self-tests pass; the fix-and-undo test (8 steps) and the move-tracking test (8 steps) pass.
 - UI in Korean and English at 150% display scale (real screen) and 125% (simulated).
-- Feedback path end to end: copy in the program → paste into the survey → submit → response recorded.
+- Feedback path end to end (checked with 0.19.1): copy in the program → paste into the survey → submit → response recorded.
 
 **Not verified**
 
 - Fixing and undoing PC settings **with administrator rights**. **Please do not use "Restart as administrator" to apply fixes yet.**
-- 0.19.1 has not been run on a PC with Microsoft Defender turned on, nor at 100% display scale.
+- 0.19.x has not been run on a PC with Microsoft Defender turned on, nor at 100% display scale.
+- Building from a fresh `git clone` has not been tried on a second PC yet.
 - Windows 10 and English-language Windows.
 - On a PC with a very large number of documents, the first personal-data inventory can use more than 400 MB of memory.
 
@@ -143,8 +191,14 @@ If Shieldillo was useful, a ⭐ helps other people find it.
 
 | File | SHA-256 |
 |---|---|
+| `Shieldillo.exe` (0.19.2) | `f434bf61184dadbb664d585757c429bbe557f1aaab0731f03f0a9002fe7083c3` |
+| `Shieldillo-0.19.2.zip` | `38e9f2b5bea932cf25fc1a2cbed89daf365de2bda21391bffc59b53698cea520` |
 | `Shieldillo.exe` (0.19.1) | `170f30514c3302194d8131409e54b3a66b8d0d6a62a904f4f57f647e36fcf0d6` |
 | `Shieldillo-0.19.1.zip` | `786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d` |
+
+## License
+
+[MIT](LICENSE). The bundled Pretendard font is under the SIL Open Font License 1.1 ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
 
 ---
 
@@ -152,7 +206,7 @@ If Shieldillo was useful, a ⭐ helps other people find it.
 
 **백신이 해 주지 않는 보안 점검.** PC에서 무엇이 위험한지 쉬운 말로 보여 주고, 버튼 하나로 고치고, 고친 것은 언제든 되돌립니다.
 
-Shieldillo는 **백신이 아닙니다.** 백신은 켜 두고 함께 쓰는 도구입니다. 지금은 써 볼 분을 찾는 **시험판(Pre-release)** 입니다.
+Shieldillo는 **백신이 아닙니다.** 백신은 켜 두고 함께 쓰는 도구입니다. 지금은 써 볼 분을 찾는 **시험판(Pre-release)** 입니다. 소스 전체가 이 저장소에 MIT 라이선스로 공개되어 있습니다.
 
 <p align="center">
   <img src="docs/images/overview-ko.png" width="760" alt="점검 화면: 종합 점수와 발견한 항목 목록(예시 데이터)">
@@ -174,11 +228,13 @@ Shieldillo는 **백신이 아닙니다.** 백신은 켜 두고 함께 쓰는 도
 
 ### 바로 써 보기
 
-1. [Releases](https://github.com/SteveLeedw/Shieldillo/releases)에서 `Shieldillo-0.19.1.zip`을 받습니다.
+1. [Releases](https://github.com/SteveLeedw/Shieldillo/releases/latest)에서 `Shieldillo-0.19.2.zip`을 받습니다.
 2. 압축을 풀고 `Shieldillo.exe`를 실행합니다. 설치는 없습니다.
 3. **[빠른 검사]**(1~3분)를 누른 뒤 **[하나씩 살펴보기]** 를 누릅니다.
 
 Windows 10·11에서 동작합니다. .NET Framework 4.8은 Windows에 이미 들어 있습니다. 압축을 풀면 나오는 `처음 받으신 분께.txt`에 해 볼 것 세 가지와 의견 보내는 법이 있습니다.
+
+받은 `.exe`를 실행하기 꺼려지면 소스로 [직접 빌드](#직접-빌드하기)할 수 있습니다. 1분쯤 걸립니다.
 
 ### 받기 전에 알아 둘 것
 
@@ -186,14 +242,15 @@ Windows 10·11에서 동작합니다. .NET Framework 4.8은 Windows에 이미 �
 
 - 브라우저가 "일반적으로 다운로드되지 않는 파일"이라고 경고합니다.
 - 처음 실행할 때 "Windows의 PC 보호" 창이 뜹니다. [추가 정보] → [실행]을 누르면 열립니다.
-- **일부 백신이 악성으로 잘못 판정합니다.** 2026-12-29 VirusTotal 검사에서 65곳 중 9~10곳이 판정했고, Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro, Malwarebytes는 판정하지 않았습니다.
+- **일부 백신이 악성으로 잘못 판정합니다.** 2026-12-29 VirusTotal 검사(0.19.1)에서 65곳 중 9~10곳이 판정했고, Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro, Malwarebytes는 판정하지 않았습니다. 0.19.2는 화면 코드 몇 줄만 바뀐 판이고 따로 검사하지 않았습니다.
 
 <details>
 <summary>어느 백신이, 왜 잡나</summary>
 
 - 7곳은 BitDefender 엔진을 함께 쓰는 곳(BitDefender, **알약**, Emsisoft, GData, VIPRE, eScan, Arcabit)이고 같은 포괄 이름 `Gen:Variant.Yogi`로 잡습니다. 나머지는 VBA32, Tamiza, CTX입니다.
 - 특정 악성코드와 일치한다는 뜻이 아니라 "이런 부류와 닮았다"는 판정입니다. 서명 없는 프로그램이 Defender 설정과 브라우저 프로필을 들여다보기 때문으로 보입니다. 보안 점검 도구가 해야 하는 일 그대로입니다.
-- [VirusTotal 결과 보기](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- [VirusTotal 결과 보기 (0.19.1 ZIP)](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- 소스가 공개되어 있으니 무엇을 하는 프로그램인지 직접 읽어 보거나 `.exe`를 직접 빌드할 수 있습니다.
 - 코드 서명과 백신 회사 오탐 신고를 준비하고 있습니다.
 
 </details>
@@ -202,7 +259,7 @@ Windows 10·11에서 동작합니다. .NET Framework 4.8은 Windows에 이미 �
 
 ### 하지 않는 것
 
-- **스스로 보내는 것이 없습니다.** 의견은 쓰는 분이 직접 붙여 넣고 제출할 때만 나갑니다.
+- **스스로 보내는 것이 없습니다.** 의견은 쓰는 분이 직접 붙여 넣고 제출할 때만 나갑니다. 인터넷과 통신하는 코드는 [`src/Windows/HashLookupHttp.cs`](src/Windows/HashLookupHttp.cs) 하나뿐이고, 기본으로 꺼져 있는 선택 기능(해시 평판 조회)이라 버튼을 누르고 승인할 때만 동작합니다.
 - **검사는 읽기만 합니다.** 무언가를 바꾸는 일은 버튼을 눌렀을 때만 일어납니다.
 - **드라이버 설치, 다른 프로그램에 끼어들기, 창을 숨긴 스크립트 실행, 자기 보호를 하지 않습니다.**
 - **기록에 개인 정보가 없습니다.** 파일 이름, 폴더, 사용자 이름, PC 이름, 찾은 번호를 사용 기록이나 의견 글에 넣지 않습니다.
@@ -227,20 +284,37 @@ C# 코드 약 30,900줄, 파일 93개입니다. Windows에 들어 있는 C# 컴�
 - **화면도 스스로 점검합니다.** `--ui-check`가 모든 화면을 두 언어로(원하면 다른 배율인 것처럼) 그려 보고 잘린 글자나 겹친 단추를 알려 줍니다.
 - **사용 기록은 이 PC에만 있고 읽을 수 있습니다.** 한 줄에 사건 하나(`시각|순번|종류|이름|값`)이고, 이 프로그램의 화면·단추 이름만 씁니다. '환경' 화면에서 끄면 파일도 지웁니다.
 
-소스는 아직 공개하지 않았습니다. 시험이 끝나면 공개할 계획입니다.
+어디부터 읽으면 좋은지는 위의 [Where to start reading](#where-to-start-reading) 표에 있습니다. 코드의 주석과 시험 이름은 한국어입니다.
+
+`src/Core/DefaultRules.cs`는 기본 탐지 규칙을 Base64로 담은 파일입니다. 읽을 수 있는 글은 `bin/config/detect-rules.txt`에 있습니다. 규칙에는 악성코드가 쓰는 명령 이름이 들어 있어서, `.exe`에 그대로 넣으면 이 프로그램이 자기 파일을 의심 파일로 잡기 때문입니다.
+
+### 직접 빌드하기
+
+Windows 10·11만 있으면 됩니다. .NET Framework 4.x에 들어 있는 C# 컴파일러(`csc.exe`)로 빌드하므로 Visual Studio가 필요 없습니다.
+
+```bat
+git clone https://github.com/SteveLeedw/Shieldillo.git
+cd Shieldillo
+build.cmd
+```
+
+`bin\Shieldillo.exe`가 만들어집니다. `run.cmd`는 실행, `selftest.cmd`는 자가 진단, `action-test.cmd`·`track-test.cmd`·`pii-test.cmd`·`ui-check.cmd`는 각 시험을 돌립니다. 직접 빌드한 파일의 SHA-256은 배포 파일과 같지 않습니다(컴파일러가 빌드마다 표시를 남깁니다).
+
+평소 설정과 기록을 건드리지 않고 화면을 써 보려면 `bin\Shieldillo.exe --data C:\빈\폴더`로 실행합니다. 판별 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ### 확인한 것과 확인하지 못한 것
 
-**확인한 것** (0.19.1은 V3가 켜진 Windows 11 노트북에서. Defender가 켜진 Windows 11 PC에서는 0.18.0까지)
+**확인한 것** (0.19.2는 V3가 켜진 Windows 11 노트북에서. Defender가 켜진 Windows 11 PC에서는 0.18.0까지)
 
 - 자가 진단 611개 통과, 조치·복구 시험 8단계, 이동 추적 시험 8단계.
 - 화면: 한국어·영어, 배율 150%(실제 화면)와 125%(그 배율인 것처럼 만든 창).
-- 의견 보내기: 프로그램에서 복사 → 설문지에 붙여 넣기 → 제출 → 응답 기록까지.
+- 의견 보내기(0.19.1로 확인): 프로그램에서 복사 → 설문지에 붙여 넣기 → 제출 → 응답 기록까지.
 
 **확인하지 못한 것**
 
 - **관리자 권한으로** PC 설정을 고치고 되돌리기. **'관리자 권한으로 다시 실행'을 눌러 설정을 고치는 것은 아직 권하지 않습니다.**
-- 0.19.1을 Defender가 켜진 PC에서 돌려 보지 못했습니다. 배율 100% 화면도 이 판으로는 확인하지 못했습니다.
+- 0.19.x를 Defender가 켜진 PC에서 돌려 보지 못했습니다. 배율 100% 화면도 0.19.x로는 확인하지 못했습니다.
+- `git clone`으로 새로 받아 빌드하는 것은 아직 다른 PC에서 해 보지 못했습니다.
 - Windows 10, 영어 Windows.
 - 문서가 아주 많은 PC에서 처음 '알아 두기'를 할 때 메모리를 400MB 넘게 쓰는 일이 있습니다.
 
@@ -253,3 +327,7 @@ C# 코드 약 30,900줄, 파일 93개입니다. Windows에 들어 있는 C# 컴�
 - 버그와 제안은 [Issues](https://github.com/SteveLeedw/Shieldillo/issues)에 올려 주세요.
 
 도움이 됐다면 ⭐ 하나가 다른 분들이 찾는 데 도움이 됩니다.
+
+### 라이선스
+
+[MIT](LICENSE). 함께 들어 있는 Pretendard 글꼴은 SIL Open Font License 1.1입니다([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).

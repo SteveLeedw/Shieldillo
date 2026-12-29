@@ -1,0 +1,7 @@
+﻿# 신뢰하는 서명자 목록입니다. 한 줄에 하나씩, 인증서의 서명자 이름과 정확히 같아야 합니다(대소문자 무시).
+# 여기 있는 서명자의 유효한 서명이 있으면 점수를 30점 낮춥니다. 백신 탐지는 이 목록과 관계없이 위험으로 판정합니다.
+Microsoft Corporation
+Microsoft Windows
+Microsoft Windows Publisher
+Microsoft Windows Hardware Compatibility Publisher
+Microsoft 3rd Party Application Component
