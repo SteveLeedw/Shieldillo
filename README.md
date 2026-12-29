@@ -53,7 +53,7 @@ An antivirus blocks known malware. It does not tell you that Remote Desktop is o
 
 ## Quick start
 
-1. Download `Shieldillo-0.19.2.zip` from [Releases](https://github.com/SteveLeedw/Shieldillo/releases/latest).
+1. Download `Shieldillo-0.19.2.zip` from [Releases](https://github.com/SteveLeedw/Shieldillo/releases).
 2. Unzip it and run `Shieldillo.exe`. There is no installer.
 3. Press **Quick scan** (1–3 minutes), then **Review one by one**.
 
@@ -228,7 +228,7 @@ Shieldillo는 **백신이 아닙니다.** 백신은 켜 두고 함께 쓰는 도
 
 ### 바로 써 보기
 
-1. [Releases](https://github.com/SteveLeedw/Shieldillo/releases/latest)에서 `Shieldillo-0.19.2.zip`을 받습니다.
+1. [Releases](https://github.com/SteveLeedw/Shieldillo/releases)에서 `Shieldillo-0.19.2.zip`을 받습니다.
 2. 압축을 풀고 `Shieldillo.exe`를 실행합니다. 설치는 없습니다.
 3. **[빠른 검사]**(1~3분)를 누른 뒤 **[하나씩 살펴보기]** 를 누릅니다.
 
