@@ -102,7 +102,7 @@ About 30,900 lines of C# in 93 files, compiled with the C# compiler that ships w
 
 Design choices worth knowing:
 
-- **611 built-in self-tests.** Run `Shieldillo.exe --selftest` to execute them on your own PC. Fix-and-undo and move tracking have their own end-to-end tests (`--action-test`, `--track-test`).
+- **611 built-in self-tests.** Run `Shieldillo.exe --selftest` to execute them on your own PC; the result is written to `selftest-result.txt` in the current folder (test names are in Korean). Fix-and-undo and move tracking have their own end-to-end tests (`--action-test`, `--track-test`).
 - **Every fix saves the previous value to disk**, so the Undo center can restore it later, even after a restart.
 - **Detection rules are plain text** in `config\detect-rules.txt`. You can read exactly what the scanner looks for, and edit it.
 - **Personal data is validated, not just pattern-matched.** Card numbers must pass the Luhn check, Korean resident numbers their date and check-digit rules, and so on, to keep false positives down. Found values are masked before they reach the UI.
@@ -277,7 +277,7 @@ C# 코드 약 30,900줄, 파일 93개입니다. Windows에 들어 있는 C# 컴�
 
 알아 둘 만한 설계:
 
-- **자가 진단 611개가 들어 있습니다.** `Shieldillo.exe --selftest`로 내 PC에서 직접 돌려 볼 수 있습니다. 조치·복구와 이동 추적은 끝에서 끝까지 해 보는 시험이 따로 있습니다(`--action-test`, `--track-test`).
+- **자가 진단 611개가 들어 있습니다.** `Shieldillo.exe --selftest`로 내 PC에서 직접 돌려 볼 수 있습니다(결과는 실행한 폴더의 `selftest-result.txt`). 조치·복구와 이동 추적은 끝에서 끝까지 해 보는 시험이 따로 있습니다(`--action-test`, `--track-test`).
 - **고칠 때마다 원래 값을 파일에 적어 둡니다.** 그래서 다시 켠 뒤에도 '조치·복구'에서 되돌릴 수 있습니다.
 - **탐지 규칙은 텍스트 파일입니다**(`config\detect-rules.txt`). 무엇을 찾는지 그대로 읽을 수 있고 고칠 수도 있습니다.
 - **개인정보는 모양만 보지 않고 검증합니다.** 카드 번호는 Luhn 검사, 주민등록번호는 날짜와 검증 번호 규칙까지 맞아야 잡아서 오탐을 줄입니다. 찾은 값은 화면에 가기 전에 가립니다.
