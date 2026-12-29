@@ -1,54 +1,235 @@
-# Shieldillo
+<p align="center">
+  <img src="docs/images/logo.png" width="96" alt="Shieldillo logo">
+</p>
 
-**백신이 아니라, 백신과 함께 쓰는 Windows 보안 점검 도구입니다.** 지금은 써 볼 분을 찾는 **시험판(Pre-release)** 입니다.
+<h1 align="center">Shieldillo</h1>
 
-> English summary is at the bottom.
+<p align="center">
+  <b>The security check your antivirus doesn't do.</b><br>
+  Shows what is risky on your Windows PC in plain language, fixes it with one button, and lets you undo every change.
+</p>
 
-## 무엇을 하나
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0a2540" alt="Windows 10 / 11">
+  <img src="https://img.shields.io/badge/status-pre--release-f5b301" alt="pre-release">
+  <img src="https://img.shields.io/badge/language-C%23%20%C2%B7%20.NET%20Framework%204.8-512bd4" alt="C# · .NET Framework 4.8">
+  <img src="https://img.shields.io/badge/UI-English%20%C2%B7%20%ED%95%9C%EA%B5%AD%EC%96%B4-2ea44f" alt="English · 한국어">
+</p>
 
-- **점검과 점수**: PC 설정, 자동 실행, 브라우저 확장, 설치된 보안 프로그램을 살펴보고 위험·주의 항목과 점수를 보여 줍니다.
-- **조치와 되돌리기**: 고칠 수 있는 항목은 버튼으로 고치고, '조치·복구' 화면에서 한곳에서 되돌립니다.
-- **개인정보 검사**: 문서 속 주민등록번호·카드 번호 같은 것을 찾습니다. 번호는 가려서 보여 주고 저장하지 않습니다.
-- **이동 기록**: 개인정보가 든 파일이 어디로 복사되고 옮겨졌는지 기록합니다.
-- **실시간 감시**(선택): 켜 두면 새로 생긴 자동 실행, 개인정보 파일의 이동 등을 알려 줍니다. 실행을 가로막는 기능은 없습니다.
-- 한국어와 영어 화면.
+<p align="center">
+  <a href="https://github.com/SteveLeedw/Shieldillo/releases"><b>Download</b></a> ·
+  <a href="#before-you-download">Before you download</a> ·
+  <a href="#how-it-is-built">How it is built</a> ·
+  <a href="#feedback">Feedback</a> ·
+  <a href="#한국어">한국어</a>
+</p>
 
-## 받기
+<p align="center">
+  <img src="docs/images/overview.png" width="760" alt="Shieldillo overview page with a score and a list of findings (sample data)">
+  <br><sub>Overview page with sample data</sub>
+</p>
 
-[Releases](https://github.com/SteveLeedw/Shieldillo/releases)에서 `Shieldillo-0.19.1.zip`을 받아 압축을 풀고 `Shieldillo.exe`를 실행합니다. 설치는 없습니다. Windows 10/11, .NET Framework 4.8(Windows에 기본으로 들어 있음).
+Shieldillo is **not an antivirus**. Keep your antivirus on; Shieldillo works next to it. This is a **pre-release test build**, and we are looking for people to try it and tell us what was confusing.
 
-압축을 풀면 `처음 받으신 분께.txt`가 있습니다. 해 볼 것 세 가지와 의견 보내는 법이 적혀 있습니다.
+## Why use it
 
-## 받기 전에 알아 둘 것
+An antivirus blocks known malware. It does not tell you that Remote Desktop is open, that an unsigned program starts with Windows, or that a scan of your ID card is sitting in Downloads. Shieldillo covers that gap.
 
-**코드 서명이 없습니다.** 그래서 다음 일이 생길 수 있습니다.
+| | What you get |
+|---|---|
+| **One score, plain words** | Checks PC settings, startup entries, browser extensions and security programs, then lists what is dangerous and what needs attention. |
+| **Review one by one** | Each finding explains what it is, what is recommended, and exactly what will change if you fix it. |
+| **Fix and undo** | One button to fix. Every fix is recorded, and the Undo center puts things back. |
+| **Personal data scan** | Finds ID numbers, card numbers and similar data inside documents. Numbers are shown masked and never stored. |
+| **Move log** | Records where files containing personal data were copied or moved, such as USB drives and cloud-sync folders. |
+| **Real-time watch** (optional) | Tells you about new startup entries and personal-data files on the move. It never blocks anything from running. |
+
+<p align="center">
+  <img src="docs/images/review.png" width="640" alt="Review one by one: what it is, what is recommended, what changes if you fix it (sample data)">
+  <br><sub>Review one by one: every finding says what changes and how to undo it</sub>
+</p>
+
+## Quick start
+
+1. Download `Shieldillo-0.19.1.zip` from [Releases](https://github.com/SteveLeedw/Shieldillo/releases).
+2. Unzip it and run `Shieldillo.exe`. There is no installer.
+3. Press **Quick scan** (1–3 minutes), then **Review one by one**.
+
+Requirements: Windows 10 or 11. .NET Framework 4.8 is already part of Windows. The UI language can be switched on the Environment page.
+
+## Before you download
+
+**The executable is not code-signed yet**, so expect three things.
+
+- Your browser may warn that the file "isn't commonly downloaded".
+- On first run Windows shows "Windows protected your PC". Click **More info** → **Run anyway**.
+- **Some antivirus engines flag it as malicious. This is a false positive.** On VirusTotal (2026-12-29), 9–10 of 65 engines flagged it; Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro and Malwarebytes did not.
+
+<details>
+<summary>Which engines flag it, and why</summary>
+
+- Seven of the engines share the BitDefender engine (BitDefender, ALYac, Emsisoft, GData, VIPRE, eScan, Arcabit) and report the same generic name, `Gen:Variant.Yogi`. The others are VBA32, Tamiza and CTX.
+- These are "looks like this family" verdicts, not a match for a specific piece of malware. The likely reason: an unsigned program that reads Microsoft Defender settings and browser profiles looks suspicious to a generic model, and that is exactly what a security check tool has to do.
+- [VirusTotal report for the zip](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- Code signing and false-positive reports to the vendors are on the roadmap.
+
+</details>
+
+**If your antivirus blocks or removes Shieldillo, do not force it.** Tell us which antivirus said what in the [survey](#feedback). That is a test result we need.
+
+## What it does not do
+
+- **Sends nothing by itself.** Feedback leaves your PC only when you paste and submit it yourself.
+- **Read-only scans.** Nothing is changed unless you press a button.
+- **No drivers, no hooks, no hidden scripts, no self-protection.**
+- **No personal details in logs.** File names, folders, user name, PC name and found numbers are never written to the usage log or the feedback text.
+
+## How it is built
+
+About 30,900 lines of C# in 93 files, compiled with the C# compiler that ships with Windows. **No third-party libraries and no NuGet packages**, so the whole program is one `.exe` plus plain-text config files.
+
+| Layer | Files | What lives there |
+|---|---|---|
+| `Core` | 35 | Pure logic with no Windows calls, so it can be tested anywhere: scoring rules, heuristics, personal-data patterns with checksum validation, document text extraction, the undo journal, incident grouping, the usage log, and the English/Korean string table (about 1,900 entries). |
+| `Windows` | 16 | Everything that touches the OS: registry and startup entries, Authenticode signatures, Windows Security Center, event logs, browser profiles, hardening settings, elevation. |
+| `Engine` | 8 | The workers that tie the two together: scanner, auditor, personal-data scanner, real-time guard, remedy and action center. |
+| `App` | 34 | WinForms UI (12 pages, custom-drawn theme), command-line modes, and the built-in test suite. |
+
+Design choices worth knowing:
+
+- **611 built-in self-tests.** Run `Shieldillo.exe --selftest` to execute them on your own PC. Fix-and-undo and move tracking have their own end-to-end tests (`--action-test`, `--track-test`).
+- **Every fix saves the previous value to disk**, so the Undo center can restore it later, even after a restart.
+- **Detection rules are plain text** in `config\detect-rules.txt`. You can read exactly what the scanner looks for, and edit it.
+- **Personal data is validated, not just pattern-matched.** Card numbers must pass the Luhn check, Korean resident numbers their date and check-digit rules, and so on, to keep false positives down. Found values are masked before they reach the UI.
+- **The UI checks itself.** `--ui-check` renders every page in both languages (optionally at a simulated display scale) and reports clipped text or overlapping controls.
+- **The usage log is local and readable**: one line per event (`time|session|kind|name|values`), using only the program's own page and button names. Turn it off on the Environment page and the file is deleted.
+
+The source code is not published yet. Publishing it is planned once the test round is done.
+
+## Roadmap
+
+- Code signing, and false-positive reports to antivirus vendors
+- Administrator-rights fixes tested in a virtual machine (see below)
+- Windows 10 and English-language Windows test passes
+- Lower memory use during the first personal-data inventory
+- Source release
+
+## What has and has not been verified
+
+**Verified** (0.19.1 on a Windows 11 laptop running AhnLab V3; up to 0.18.0 also on a Windows 11 PC running Microsoft Defender)
+
+- 611 self-tests pass; the fix-and-undo test (8 steps) and the move-tracking test (8 steps) pass.
+- UI in Korean and English at 150% display scale (real screen) and 125% (simulated).
+- Feedback path end to end: copy in the program → paste into the survey → submit → response recorded.
+
+**Not verified**
+
+- Fixing and undoing PC settings **with administrator rights**. **Please do not use "Restart as administrator" to apply fixes yet.**
+- 0.19.1 has not been run on a PC with Microsoft Defender turned on, nor at 100% display scale.
+- Windows 10 and English-language Windows.
+- On a PC with a very large number of documents, the first personal-data inventory can use more than 400 MB of memory.
+
+## Feedback
+
+In the program: **Environment** → **Send feedback** → **Open feedback page**. It copies the feedback text and opens the survey; paste with Ctrl+V and press Submit. No name or e-mail is collected, and you can read everything before it is sent.
+
+- Survey: <https://docs.google.com/forms/d/e/1FAIpQLSekaUeVKZeDGUcIv5c9K5LXKr9vdCxCl1HUH3oD--QGx9Bgtg/viewform>
+- Could not even run it? Go straight to the survey and say so.
+- Bugs and ideas are welcome in [Issues](https://github.com/SteveLeedw/Shieldillo/issues).
+
+If Shieldillo was useful, a ⭐ helps other people find it.
+
+## File hashes
+
+| File | SHA-256 |
+|---|---|
+| `Shieldillo.exe` (0.19.1) | `170f30514c3302194d8131409e54b3a66b8d0d6a62a904f4f57f647e36fcf0d6` |
+| `Shieldillo-0.19.1.zip` | `786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d` |
+
+---
+
+## 한국어
+
+**백신이 해 주지 않는 보안 점검.** PC에서 무엇이 위험한지 쉬운 말로 보여 주고, 버튼 하나로 고치고, 고친 것은 언제든 되돌립니다.
+
+Shieldillo는 **백신이 아닙니다.** 백신은 켜 두고 함께 쓰는 도구입니다. 지금은 써 볼 분을 찾는 **시험판(Pre-release)** 입니다.
+
+<p align="center">
+  <img src="docs/images/overview-ko.png" width="760" alt="점검 화면: 종합 점수와 발견한 항목 목록(예시 데이터)">
+  <br><sub>점검 화면 (예시 데이터)</sub>
+</p>
+
+### 왜 쓰나
+
+백신은 알려진 악성코드를 막습니다. 하지만 원격 데스크톱이 열려 있다거나, 서명 없는 프로그램이 Windows와 함께 시작된다거나, 신분증 사본이 다운로드 폴더에 있다는 것은 알려 주지 않습니다. Shieldillo는 그 빈자리를 봅니다.
+
+| | 해 주는 일 |
+|---|---|
+| **점수 하나, 쉬운 말** | PC 설정, 자동 실행, 브라우저 확장, 보안 프로그램을 살펴보고 위험한 것과 주의할 것을 보여 줍니다. |
+| **하나씩 살펴보기** | 항목마다 무엇인지, 무엇을 권하는지, 고치면 정확히 무엇이 바뀌는지 설명합니다. |
+| **조치와 되돌리기** | 버튼 하나로 고칩니다. 고친 것은 모두 기록하고, '조치·복구' 화면에서 되돌립니다. |
+| **개인정보 검사** | 문서 속 주민등록번호·카드 번호 같은 것을 찾습니다. 번호는 가려서 보여 주고 저장하지 않습니다. |
+| **이동 기록** | 개인정보가 든 파일이 USB나 클라우드 동기화 폴더 등 어디로 복사되고 옮겨졌는지 기록합니다. |
+| **실시간 감시**(선택) | 새로 생긴 자동 실행, 개인정보 파일의 이동을 알려 줍니다. 실행을 가로막지는 않습니다. |
+
+### 바로 써 보기
+
+1. [Releases](https://github.com/SteveLeedw/Shieldillo/releases)에서 `Shieldillo-0.19.1.zip`을 받습니다.
+2. 압축을 풀고 `Shieldillo.exe`를 실행합니다. 설치는 없습니다.
+3. **[빠른 검사]**(1~3분)를 누른 뒤 **[하나씩 살펴보기]** 를 누릅니다.
+
+Windows 10·11에서 동작합니다. .NET Framework 4.8은 Windows에 이미 들어 있습니다. 압축을 풀면 나오는 `처음 받으신 분께.txt`에 해 볼 것 세 가지와 의견 보내는 법이 있습니다.
+
+### 받기 전에 알아 둘 것
+
+**아직 코드 서명이 없습니다.** 그래서 세 가지 일이 생길 수 있습니다.
 
 - 브라우저가 "일반적으로 다운로드되지 않는 파일"이라고 경고합니다.
-- 처음 실행할 때 "Windows의 PC 보호" 창이 뜹니다. [추가 정보] → [실행]을 눌러야 열립니다.
-- **일부 백신이 악성으로 잘못 판정합니다.** 2026-12-29에 VirusTotal로 검사한 결과입니다.
-  - 악성으로 판정: 65곳 중 9~10곳. BitDefender 엔진을 쓰는 7곳(BitDefender, **알약**, Emsisoft, GData, VIPRE, eScan, Arcabit)이 같은 이름(`Gen:Variant.Yogi`)으로 잡고, 그 밖에 VBA32, Tamiza, CTX.
-  - 판정하지 않음: Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro, Malwarebytes 등.
-  - [VirusTotal 결과 보기](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
-- 모두 특정 악성코드가 아니라 "이런 부류와 닮았다"는 포괄 판정입니다. 서명 없는 프로그램이 Defender 설정과 브라우저 프로필을 들여다보기 때문으로 보입니다. 보안 점검 도구가 하는 일 그대로입니다.
+- 처음 실행할 때 "Windows의 PC 보호" 창이 뜹니다. [추가 정보] → [실행]을 누르면 열립니다.
+- **일부 백신이 악성으로 잘못 판정합니다.** 2026-12-29 VirusTotal 검사에서 65곳 중 9~10곳이 판정했고, Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro, Malwarebytes는 판정하지 않았습니다.
 
-**백신이 막거나 지우면 억지로 풀지 마세요.** 어떤 백신이 뭐라고 했는지만 아래 설문지에 적어 주시면 됩니다. 그것도 꼭 필요한 시험 결과입니다.
+<details>
+<summary>어느 백신이, 왜 잡나</summary>
 
-## 하지 않는 것
+- 7곳은 BitDefender 엔진을 함께 쓰는 곳(BitDefender, **알약**, Emsisoft, GData, VIPRE, eScan, Arcabit)이고 같은 포괄 이름 `Gen:Variant.Yogi`로 잡습니다. 나머지는 VBA32, Tamiza, CTX입니다.
+- 특정 악성코드와 일치한다는 뜻이 아니라 "이런 부류와 닮았다"는 판정입니다. 서명 없는 프로그램이 Defender 설정과 브라우저 프로필을 들여다보기 때문으로 보입니다. 보안 점검 도구가 해야 하는 일 그대로입니다.
+- [VirusTotal 결과 보기](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- 코드 서명과 백신 회사 오탐 신고를 준비하고 있습니다.
 
-- 네트워크로 아무것도 보내지 않습니다. 의견은 쓰는 분이 직접 붙여 넣고 제출할 때만 나갑니다.
-- 검사는 읽기만 합니다. 무언가를 바꾸는 일은 버튼을 눌렀을 때만 일어납니다.
-- 드라이버 설치, 다른 프로그램에 끼어들기, 창을 숨긴 스크립트 실행, 자기 보호를 하지 않습니다.
-- 파일 이름, 폴더, 사용자 이름, PC 이름, 찾은 번호를 기록이나 의견 글에 넣지 않습니다.
+</details>
 
-## 의견 보내기
+**백신이 막거나 지우면 억지로 풀지 마세요.** 어떤 백신이 뭐라고 했는지만 [설문지](#의견-보내기)에 적어 주시면 됩니다. 그것도 꼭 필요한 시험 결과입니다.
 
-프로그램의 '환경' → [의견 보내기] → [의견 페이지 열기]를 누르면 의견 글을 복사해 두고 설문지를 엽니다. 붙여 넣기 칸에 Ctrl+V 하고 [제출]을 누르면 끝입니다. 이름과 이메일은 받지 않습니다.
+### 하지 않는 것
 
-- 설문지: <https://docs.google.com/forms/d/e/1FAIpQLSekaUeVKZeDGUcIv5c9K5LXKr9vdCxCl1HUH3oD--QGx9Bgtg/viewform>
-- 프로그램을 실행조차 못 했다면 위 주소로 바로 가서 그 내용만 적어 주셔도 됩니다.
-- 버그는 이 저장소의 [Issues](https://github.com/SteveLeedw/Shieldillo/issues)에 올려도 됩니다.
+- **스스로 보내는 것이 없습니다.** 의견은 쓰는 분이 직접 붙여 넣고 제출할 때만 나갑니다.
+- **검사는 읽기만 합니다.** 무언가를 바꾸는 일은 버튼을 눌렀을 때만 일어납니다.
+- **드라이버 설치, 다른 프로그램에 끼어들기, 창을 숨긴 스크립트 실행, 자기 보호를 하지 않습니다.**
+- **기록에 개인 정보가 없습니다.** 파일 이름, 폴더, 사용자 이름, PC 이름, 찾은 번호를 사용 기록이나 의견 글에 넣지 않습니다.
 
-## 확인한 것과 확인하지 못한 것
+### 어떻게 만들었나
+
+C# 코드 약 30,900줄, 파일 93개입니다. Windows에 들어 있는 C# 컴파일러로 빌드하고, **외부 라이브러리와 NuGet 패키지를 쓰지 않습니다.** 그래서 프로그램 전체가 `.exe` 하나와 텍스트 설정 파일뿐입니다.
+
+| 층 | 파일 | 들어 있는 것 |
+|---|---|---|
+| `Core` | 35 | Windows를 부르지 않는 순수한 로직. 점수 규칙, 휴리스틱, 검증 번호까지 확인하는 개인정보 규칙, 문서 글자 추출, 되돌리기 기록, 사건 묶기, 사용 기록, 한국어·영어 문구 표(약 1,900개). |
+| `Windows` | 16 | 운영체제를 만지는 부분. 레지스트리와 자동 실행, 디지털 서명 확인, Windows 보안 센터, 이벤트 로그, 브라우저 프로필, 보안 설정, 권한 상승. |
+| `Engine` | 8 | 둘을 엮어 일하는 부분. 검사기, 점검기, 개인정보 검사기, 실시간 감시, 조치와 복구. |
+| `App` | 34 | 화면 12개(직접 그린 테마), 명령줄 모드, 내장 시험. |
+
+알아 둘 만한 설계:
+
+- **자가 진단 611개가 들어 있습니다.** `Shieldillo.exe --selftest`로 내 PC에서 직접 돌려 볼 수 있습니다. 조치·복구와 이동 추적은 끝에서 끝까지 해 보는 시험이 따로 있습니다(`--action-test`, `--track-test`).
+- **고칠 때마다 원래 값을 파일에 적어 둡니다.** 그래서 다시 켠 뒤에도 '조치·복구'에서 되돌릴 수 있습니다.
+- **탐지 규칙은 텍스트 파일입니다**(`config\detect-rules.txt`). 무엇을 찾는지 그대로 읽을 수 있고 고칠 수도 있습니다.
+- **개인정보는 모양만 보지 않고 검증합니다.** 카드 번호는 Luhn 검사, 주민등록번호는 날짜와 검증 번호 규칙까지 맞아야 잡아서 오탐을 줄입니다. 찾은 값은 화면에 가기 전에 가립니다.
+- **화면도 스스로 점검합니다.** `--ui-check`가 모든 화면을 두 언어로(원하면 다른 배율인 것처럼) 그려 보고 잘린 글자나 겹친 단추를 알려 줍니다.
+- **사용 기록은 이 PC에만 있고 읽을 수 있습니다.** 한 줄에 사건 하나(`시각|순번|종류|이름|값`)이고, 이 프로그램의 화면·단추 이름만 씁니다. '환경' 화면에서 끄면 파일도 지웁니다.
+
+소스는 아직 공개하지 않았습니다. 시험이 끝나면 공개할 계획입니다.
+
+### 확인한 것과 확인하지 못한 것
 
 **확인한 것** (0.19.1은 V3가 켜진 Windows 11 노트북에서. Defender가 켜진 Windows 11 PC에서는 0.18.0까지)
 
@@ -58,39 +239,17 @@
 
 **확인하지 못한 것**
 
-- 관리자 권한으로 PC 설정을 고치고 되돌리기. 관리자 권한으로 시험하지 못했습니다. **'관리자 권한으로 다시 실행'을 눌러 설정을 고치는 것은 권하지 않습니다.**
+- **관리자 권한으로** PC 설정을 고치고 되돌리기. **'관리자 권한으로 다시 실행'을 눌러 설정을 고치는 것은 아직 권하지 않습니다.**
 - 0.19.1을 Defender가 켜진 PC에서 돌려 보지 못했습니다. 배율 100% 화면도 이 판으로는 확인하지 못했습니다.
 - Windows 10, 영어 Windows.
 - 문서가 아주 많은 PC에서 처음 '알아 두기'를 할 때 메모리를 400MB 넘게 쓰는 일이 있습니다.
 
-## 파일 지문
+### 의견 보내기
 
-`Shieldillo.exe` (0.19.1) SHA-256
-`170f30514c3302194d8131409e54b3a66b8d0d6a62a904f4f57f647e36fcf0d6`
+프로그램의 '환경' → [의견 보내기] → [의견 페이지 열기]를 누르면 의견 글을 복사해 두고 설문지를 엽니다. 붙여 넣기 칸에 Ctrl+V 하고 [제출]을 누르면 끝입니다. 이름과 이메일은 받지 않고, 보내기 전에 내용을 전부 읽어 볼 수 있습니다.
 
-`Shieldillo-0.19.1.zip` SHA-256
-`786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d`
+- 설문지: <https://docs.google.com/forms/d/e/1FAIpQLSekaUeVKZeDGUcIv5c9K5LXKr9vdCxCl1HUH3oD--QGx9Bgtg/viewform>
+- 프로그램을 실행조차 못 했다면 설문지로 바로 가서 그 내용만 적어 주셔도 됩니다.
+- 버그와 제안은 [Issues](https://github.com/SteveLeedw/Shieldillo/issues)에 올려 주세요.
 
-## 소스
-
-소스는 아직 공개하지 않았습니다. C#(.NET Framework 4.8, WinForms)로 만들었고, 외부 라이브러리를 쓰지 않습니다.
-
----
-
-## English summary
-
-Shieldillo is a **Windows security check tool to use alongside your antivirus — it is not an antivirus**. This is a **pre-release test build**.
-
-- Checks PC settings, startup entries, browser extensions and security programs; shows a score; fixes what it can and lets you undo from one place.
-- Scans documents for personal data (numbers are masked and never stored) and logs where such files are copied or moved.
-- Korean and English UI. No installer: unzip and run `Shieldillo.exe` (Windows 10/11).
-
-**Before you download**
-
-- The executable is **not code-signed**. Your browser and Windows SmartScreen will warn you.
-- **Some antivirus engines flag it (false positive).** On VirusTotal (2026-12-29) 9–10 of 65 engines flagged it with generic names — seven of them share the BitDefender engine (`Gen:Variant.Yogi`). Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos and others did not. If your antivirus blocks or removes it, do not force it — just tell us which antivirus said what.
-- Fixing PC settings **with administrator rights has not been tested**. Please do not use "Restart as administrator" to apply fixes yet.
-
-**What it does not do**: it sends nothing over the network by itself, scans are read-only, and it installs no drivers, hooks or hidden scripts.
-
-**Feedback**: Environment → "Send feedback" → "Open feedback page", paste with Ctrl+V and submit. No name or e-mail is collected. Bugs can also go to [Issues](https://github.com/SteveLeedw/Shieldillo/issues).
+도움이 됐다면 ⭐ 하나가 다른 분들이 찾는 데 도움이 됩니다.
