@@ -1,0 +1,44 @@
+name: Wrong finding / 잘못 잡음
+description: Shieldillo flagged something that is fine, or missed something it should show. / 멀쩡한 것을 잡았거나, 잡아야 할 것을 놓쳤을 때.
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the item without real personal data. For a file, the kind of file is enough ("an installer I downloaded from the vendor site").
+        실제 개인정보 없이 적어 주세요. 파일이라면 어떤 파일인지만 적어도 됩니다("제조사에서 받은 설치 파일").
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind / 종류
+      options:
+        - Flagged by mistake / 잘못 잡음
+        - Missed / 놓침
+        - The score or the wording is misleading / 점수나 설명이 헷갈림
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where / 어디에서
+      options:
+        - PC settings / PC 설정
+        - Startup entries / 자동 실행
+        - File scan / 파일 검사
+        - Personal data scan / 개인정보 검사
+        - Browser extensions / 브라우저 확장
+        - Event log / 이벤트 기록
+        - Other / 그 밖
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What did it say, and why is that wrong? / 뭐라고 나왔고, 왜 틀렸나요
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Shieldillo version / 버전
+      placeholder: "0.19.2"

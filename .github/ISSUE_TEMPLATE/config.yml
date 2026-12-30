@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and first impressions / 질문과 써 본 느낌
+    url: https://github.com/SteveLeedw/Shieldillo/discussions
+    about: Not sure it is a bug? Tell us how it went. / 버그인지 모르겠다면 여기에 편하게 적어 주세요.

@@ -1,0 +1,34 @@
+name: My antivirus blocked Shieldillo / 백신이 Shieldillo를 막음
+description: Tell us which antivirus said what, so it can be reported as a false positive. / 어떤 백신이 뭐라고 했는지 알려 주시면 오탐으로 신고합니다.
+labels: [antivirus]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not turn your antivirus off to get around it. Just tell us what it said.
+        백신을 끄고 억지로 실행하지 마세요. 뭐라고 나왔는지만 알려 주시면 됩니다.
+  - type: input
+    id: antivirus
+    attributes:
+      label: Antivirus and version / 백신 이름과 판
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Detection name / 탐지 이름
+      placeholder: "Gen:Variant.Yogi.163681"
+  - type: dropdown
+    id: when
+    attributes:
+      label: When / 언제
+      options:
+        - While downloading / 내려받을 때
+        - While unzipping / 압축을 풀 때
+        - When starting the program / 실행할 때
+        - While it was running / 쓰는 도중
+  - type: input
+    id: version
+    attributes:
+      label: Shieldillo version / 버전
+      placeholder: "0.19.2"

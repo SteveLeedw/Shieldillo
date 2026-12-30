@@ -1,0 +1,40 @@
+name: Bug report / 버그 신고
+description: Something did not work, crashed, or looked wrong. / 동작하지 않거나 화면이 이상할 때.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Korean or English is fine. / 한국어로 쓰셔도 됩니다.
+        Please do not paste real personal data (ID numbers, card numbers). / 실제 개인정보는 붙이지 마세요.
+  - type: input
+    id: version
+    attributes:
+      label: Shieldillo version / 버전
+      description: Bottom of the left menu. / 왼쪽 메뉴 아래에 보입니다.
+      placeholder: "0.19.2"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scale / Windows 판과 화면 배율
+      placeholder: "Windows 11 24H2, 150%"
+  - type: input
+    id: antivirus
+    attributes:
+      label: Antivirus / 쓰는 백신
+      placeholder: "Microsoft Defender, V3, ALYac, ..."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 무슨 일이 있었나요
+      description: What you pressed, what you expected, what you saw. A screenshot helps. / 누른 것, 기대한 것, 실제로 본 것. 화면 그림이 있으면 좋습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback text (optional) / 의견 글 (선택)
+      description: "Environment → Send feedback → Copy. It contains counts and button names only, no file names. / '환경' → [의견 보내기] → [복사]. 횟수와 버튼 이름만 들어 있고 파일 이름은 없습니다."
+      render: text

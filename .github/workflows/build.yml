@@ -1,0 +1,66 @@
+name: build
+
+# Builds Shieldillo.exe from this repository with the C# compiler that ships with Windows,
+# runs the built-in self-tests, and asks Microsoft Defender for its verdict on the result.
+# The built exe is kept as a workflow artifact so anyone can compare it with a release.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (csc.exe from .NET Framework, no other tools)
+        shell: cmd
+        run: call build.cmd nopause
+
+      - name: SHA-256 of the built exe
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash bin\Shieldillo.exe -Algorithm SHA256).Hash.ToLower()
+          "Shieldillo.exe  $h"
+          "### Built exe`n`n``$h``" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Self-tests
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath bin\Shieldillo.exe -ArgumentList '--selftest','--out',"$pwd\selftest-result.txt" -Wait -PassThru
+          $lines = Get-Content selftest-result.txt -Encoding UTF8
+          $lines | Where-Object { $_ -notmatch '^\[통과\]' } | Select-Object -Last 60
+          $last = ($lines | Where-Object { $_ -match '^결과:' } | Select-Object -Last 1)
+          "### Self-tests`n`n$last" >> $env:GITHUB_STEP_SUMMARY
+          if ($p.ExitCode -ne 0) { throw "Self-tests failed (exit code $($p.ExitCode))" }
+
+      - name: Microsoft Defender verdict on the built exe
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+          if (-not (Test-Path $mp)) { "MpCmdRun.exe not found on this runner"; exit 0 }
+          try { & $mp -SignatureUpdate | Out-Null } catch { "Signature update failed: $_" }
+          try { Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated | Format-List } catch { "Get-MpComputerStatus failed: $_" }
+          & $mp -Scan -ScanType 3 -File "$pwd\bin\Shieldillo.exe" -DisableRemediation
+          $code = $LASTEXITCODE
+          "MpCmdRun exit code: $code (0 = nothing found, 2 = threat found)"
+          "### Microsoft Defender`n`nMpCmdRun exit code $code (0 = nothing found, 2 = threat found)" >> $env:GITHUB_STEP_SUMMARY
+          if ($code -eq 2) { throw "Microsoft Defender flagged the built exe" }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Shieldillo-build
+          path: |
+            bin/Shieldillo.exe
+            selftest-result.txt
+            build-log.txt
+          if-no-files-found: warn

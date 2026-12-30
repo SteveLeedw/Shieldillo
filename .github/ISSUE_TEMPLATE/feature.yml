@@ -1,0 +1,10 @@
+name: Idea / 기능 제안
+description: Something you wish it did. / 있었으면 하는 것.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and when would you use it? / 무엇이, 언제 필요한가요
+    validations:
+      required: true
