@@ -2,6 +2,10 @@
 
 Short notes per version. Shieldillo was called Svalinn up to 0.5.0. All versions so far are pre-releases.
 
+## Unreleased
+- Self-test: on a PC whose AMSI refuses scan requests (antivirus real-time protection off, for example a server or a virtual machine), the AMSI checks are reported as skipped instead of failed.
+- Every commit is now built by GitHub Actions, self-tested there and scanned on demand with Microsoft Defender.
+
 ## 0.19.2
 - Fixed: the score ring was hidden on the English Overview page because the headline was too long. The headline now shortens to fit and the ring always shows.
 - `--ui-check` now reports a hidden score ring or a headline that overlaps it.
