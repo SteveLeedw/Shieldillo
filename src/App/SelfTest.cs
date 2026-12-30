@@ -354,6 +354,13 @@ namespace SecurityCheck.App
             {
                 string detail;
                 AvStatus clean = a.ScanBuffer(Encoding.ASCII.GetBytes("hello, this is a harmless text"), "selftest-clean.txt", out detail);
+                // 백신의 실시간 보호가 꺼진 PC(서버·가상 PC 등)에서는 AMSI가 검사 요청 자체를 받지 않고 오류를 돌려줍니다(예: 0x80070015 준비 안 됨).
+                // 이 프로그램의 잘못이 아니라 이 PC의 상태이므로 실패가 아니라 건너뜀으로 적습니다. 실제 검사에서도 이 경우 AMSI 결과를 판정에 쓰지 않습니다.
+                if (clean == AvStatus.Error)
+                {
+                    Skip("AMSI 탐지 시험", "이 PC의 AMSI가 검사 요청을 받지 않음(백신 실시간 보호가 꺼져 있을 때 나타남) — " + (detail ?? Labels.Of(clean)));
+                    return;
+                }
                 Check("AMSI: 무해한 내용은 탐지 없음", clean == AvStatus.Clean, Labels.Of(clean) + (detail == null ? "" : ", " + detail));
                 // Defender가 실시간 보호 중이면 시험 문자열을 보내는 것만으로 Windows 보안에 '위협 발견' 기록과 알림이 생깁니다.
                 // 그래서 EICAR 시험을 고른 경우에만 보냅니다.

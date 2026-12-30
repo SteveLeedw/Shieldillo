@@ -45,14 +45,22 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: |
+          # GitHub's Windows runners exclude whole drives from Defender. Remove those exclusions on this
+          # throw-away machine so the scan below really looks at the file, and refresh the signatures.
           $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
           if (-not (Test-Path $mp)) { "MpCmdRun.exe not found on this runner"; exit 0 }
-          try { & $mp -SignatureUpdate | Out-Null } catch { "Signature update failed: $_" }
+          try { $ex = (Get-MpPreference).ExclusionPath; if ($ex) { Remove-MpPreference -ExclusionPath $ex; "Removed exclusions: $($ex -join ', ')" } } catch { "Could not change exclusions: $_" }
+          try { & $mp -SignatureUpdate | Select-Object -Last 2 } catch { "Signature update failed: $_" }
           try { Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated | Format-List } catch { "Get-MpComputerStatus failed: $_" }
-          & $mp -Scan -ScanType 3 -File "$pwd\bin\Shieldillo.exe" -DisableRemediation
+          "Exclusions now: $((Get-MpPreference).ExclusionPath -join ', ')"
+          $dir = Join-Path $env:RUNNER_TEMP 'defender-check'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item bin\Shieldillo.exe $dir
+          & $mp -Scan -ScanType 3 -File "$dir\Shieldillo.exe" -DisableRemediation
           $code = $LASTEXITCODE
-          "MpCmdRun exit code: $code (0 = nothing found, 2 = threat found)"
-          "### Microsoft Defender`n`nMpCmdRun exit code $code (0 = nothing found, 2 = threat found)" >> $env:GITHUB_STEP_SUMMARY
+          $ver = try { (Get-MpComputerStatus).AntivirusSignatureVersion } catch { 'unknown' }
+          "MpCmdRun exit code: $code (0 = nothing found, 2 = threat found), signatures $ver"
+          "### Microsoft Defender (on-demand scan)`n`nMpCmdRun exit code $code (0 = nothing found, 2 = threat found), signatures $ver" >> $env:GITHUB_STEP_SUMMARY
           if ($code -eq 2) { throw "Microsoft Defender flagged the built exe" }
 
       - uses: actions/upload-artifact@v4
