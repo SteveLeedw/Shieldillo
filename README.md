@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/language-C%23%20%C2%B7%20.NET%20Framework%204.8-512bd4" alt="C# · .NET Framework 4.8">
   <img src="https://img.shields.io/badge/UI-English%20%C2%B7%20%ED%95%9C%EA%B5%AD%EC%96%B4-2ea44f" alt="English · 한국어">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  <a href="https://github.com/SteveLeedw/Shieldillo/actions/workflows/build.yml"><img src="https://github.com/SteveLeedw/Shieldillo/actions/workflows/build.yml/badge.svg" alt="build and self-tests"></a>
 </p>
 
 <p align="center">
@@ -27,8 +28,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/overview.png" width="760" alt="Shieldillo overview page with a score and a list of findings (sample data)">
-  <br><sub>Overview page with sample data</sub>
+  <img src="docs/images/demo.gif" width="760" alt="Shieldillo: quick scan with a score, review one by one, fix with one button, antivirus records in plain words (sample data)">
+  <br><sub>Scan, review one by one, fix or skip. Screens shown with sample data.</sub>
 </p>
 
 Shieldillo is **not an antivirus**. Keep your antivirus on; Shieldillo works next to it. This is a **pre-release test build**, and we are looking for people to try it and tell us what was confusing. The full source is in this repository under the MIT license.
@@ -67,20 +68,22 @@ Prefer not to run a downloaded `.exe`? [Build it yourself](#build-it-yourself) f
 
 - Your browser may warn that the file "isn't commonly downloaded".
 - On first run Windows shows "Windows protected your PC". Click **More info** → **Run anyway**.
-- **Some antivirus engines flag it as malicious. This is a false positive.** On VirusTotal (2026-12-29, version 0.19.1), 9–10 of 65 engines flagged it; Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro and Malwarebytes did not. Version 0.19.2 changes only a few lines of UI code and has not been scanned separately.
+- **Some antivirus engines flag it as malicious. This is a false positive.** On VirusTotal (2026-12-30, version 0.19.2), 15 of 63 engines flagged it, among them BitDefender, Avast, AVG and Avira. Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, McAfee, TrendMicro, Malwarebytes and CrowdStrike did not. Reports to these vendors as false positives are under way.
 
 <details>
 <summary>Which engines flag it, and why</summary>
 
-- Seven of the engines share the BitDefender engine (BitDefender, ALYac, Emsisoft, GData, VIPRE, eScan, Arcabit) and report the same generic name, `Gen:Variant.Yogi`. The others are VBA32, Tamiza and CTX.
+- Seven of the engines share the BitDefender engine (BitDefender, ALYac, Emsisoft, GData, VIPRE, eScan, Arcabit) and report the same generic name, `Gen:Variant.Yogi`. Avast and AVG report `Win32:MalwareX-gen`, Avira and WithSecure `TR/W32.MalwareX`. The others are Cynet, VBA32, Tamiza and CTX.
+- Version 0.19.1 was flagged by 10 of 65 on 2026-12-29; the Avast and Avira verdicts are new with 0.19.2.
 - These are "looks like this family" verdicts, not a match for a specific piece of malware. The likely reason: an unsigned program that reads Microsoft Defender settings and browser profiles looks suspicious to a generic model, and that is exactly what a security check tool has to do.
-- [VirusTotal report for the 0.19.1 zip](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- VirusTotal reports: [0.19.2 exe (uploaded as .7z)](https://www.virustotal.com/gui/file/5788c1ee4abefbdcb58da2a4df14d2b9e7e43d9d68097d853ab10c064a31080b), [0.19.1 zip](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- Every commit is built from this source on a GitHub Windows machine and scanned there on demand with Microsoft Defender using the day's signatures. See the [build runs](https://github.com/SteveLeedw/Shieldillo/actions/workflows/build.yml).
 - The source is here, so you can read what the program does or build the `.exe` yourself.
-- Code signing and false-positive reports to the vendors are on the roadmap.
+- Code signing is on the roadmap.
 
 </details>
 
-**If your antivirus blocks or removes Shieldillo, do not force it.** Tell us which antivirus said what in the [survey](#feedback). That is a test result we need.
+**If your antivirus blocks or removes Shieldillo, do not force it.** Tell us which antivirus said what, with the ["my antivirus blocked it" form](https://github.com/SteveLeedw/Shieldillo/issues/new?template=antivirus.yml) or in the [survey](#feedback). That is a test result we need.
 
 ## What it does not do
 
@@ -156,7 +159,7 @@ Contributions are welcome. Open an [issue](https://github.com/SteveLeedw/Shieldi
 
 ## Roadmap
 
-- Code signing, and false-positive reports to antivirus vendors
+- Code signing, and following up the false-positive reports until the vendors clear them
 - Administrator-rights fixes tested in a virtual machine (see below)
 - Windows 10 and English-language Windows test passes
 - Lower memory use during the first personal-data inventory
@@ -166,14 +169,14 @@ Contributions are welcome. Open an [issue](https://github.com/SteveLeedw/Shieldi
 **Verified** (0.19.2 on a Windows 11 laptop running AhnLab V3; up to 0.18.0 also on a Windows 11 PC running Microsoft Defender)
 
 - 611 self-tests pass; the fix-and-undo test (8 steps) and the move-tracking test (8 steps) pass.
+- A fresh clone builds on a GitHub-hosted Windows machine with nothing installed for it, and the 611 self-tests pass there too. An on-demand Microsoft Defender scan of that build finds nothing.
 - UI in Korean and English at 150% display scale (real screen) and 125% (simulated).
 - Feedback path end to end (checked with 0.19.1): copy in the program → paste into the survey → submit → response recorded.
 
 **Not verified**
 
 - Fixing and undoing PC settings **with administrator rights**. **Please do not use "Restart as administrator" to apply fixes yet.**
-- 0.19.x has not been run on a PC with Microsoft Defender turned on, nor at 100% display scale.
-- Building from a fresh `git clone` has not been tried on a second PC yet.
+- 0.19.x has not been run on an ordinary PC with Microsoft Defender's real-time protection on (only the on-demand scan above), nor at 100% display scale.
 - Windows 10 and English-language Windows.
 - On a PC with a very large number of documents, the first personal-data inventory can use more than 400 MB of memory.
 
@@ -183,7 +186,9 @@ In the program: **Environment** → **Send feedback** → **Open feedback page**
 
 - Survey: <https://docs.google.com/forms/d/e/1FAIpQLSekaUeVKZeDGUcIv5c9K5LXKr9vdCxCl1HUH3oD--QGx9Bgtg/viewform>
 - Could not even run it? Go straight to the survey and say so.
-- Bugs and ideas are welcome in [Issues](https://github.com/SteveLeedw/Shieldillo/issues).
+- First impressions and questions: [Discussions](https://github.com/SteveLeedw/Shieldillo/discussions).
+- Bugs, wrong findings and ideas: [Issues](https://github.com/SteveLeedw/Shieldillo/issues/new/choose). Korean or English.
+- Want to help with the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 If Shieldillo was useful, a ⭐ helps other people find it.
 
@@ -198,7 +203,7 @@ If Shieldillo was useful, a ⭐ helps other people find it.
 
 ## License
 
-[MIT](LICENSE). The bundled Pretendard font is under the SIL Open Font License 1.1 ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
+[MIT](LICENSE). The bundled Pretendard font is under the SIL Open Font License 1.1; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 
@@ -242,20 +247,22 @@ Windows 10·11에서 동작합니다. .NET Framework 4.8은 Windows에 이미 �
 
 - 브라우저가 "일반적으로 다운로드되지 않는 파일"이라고 경고합니다.
 - 처음 실행할 때 "Windows의 PC 보호" 창이 뜹니다. [추가 정보] → [실행]을 누르면 열립니다.
-- **일부 백신이 악성으로 잘못 판정합니다.** 2026-12-29 VirusTotal 검사(0.19.1)에서 65곳 중 9~10곳이 판정했고, Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, Avast, AVG, McAfee, TrendMicro, Malwarebytes는 판정하지 않았습니다. 0.19.2는 화면 코드 몇 줄만 바뀐 판이고 따로 검사하지 않았습니다.
+- **일부 백신이 악성으로 잘못 판정합니다.** 2026-12-30 VirusTotal 검사(0.19.2)에서 63곳 중 15곳이 판정했고, 그중에 BitDefender, 알약, Avast, AVG, Avira가 있습니다. Microsoft Defender, AhnLab V3, Kaspersky, ESET, Symantec, Sophos, McAfee, TrendMicro, Malwarebytes, CrowdStrike는 판정하지 않았습니다. 백신 회사에 오탐 신고를 진행하고 있습니다.
 
 <details>
 <summary>어느 백신이, 왜 잡나</summary>
 
-- 7곳은 BitDefender 엔진을 함께 쓰는 곳(BitDefender, **알약**, Emsisoft, GData, VIPRE, eScan, Arcabit)이고 같은 포괄 이름 `Gen:Variant.Yogi`로 잡습니다. 나머지는 VBA32, Tamiza, CTX입니다.
+- 7곳은 BitDefender 엔진을 함께 쓰는 곳(BitDefender, **알약**, Emsisoft, GData, VIPRE, eScan, Arcabit)이고 같은 포괄 이름 `Gen:Variant.Yogi`로 잡습니다. Avast와 AVG는 `Win32:MalwareX-gen`, Avira와 WithSecure는 `TR/W32.MalwareX`로 잡습니다. 나머지는 Cynet, VBA32, Tamiza, CTX입니다.
+- 0.19.1은 2026-12-29에 65곳 중 10곳이었습니다. Avast와 Avira 쪽 판정은 0.19.2에서 새로 나왔습니다.
 - 특정 악성코드와 일치한다는 뜻이 아니라 "이런 부류와 닮았다"는 판정입니다. 서명 없는 프로그램이 Defender 설정과 브라우저 프로필을 들여다보기 때문으로 보입니다. 보안 점검 도구가 해야 하는 일 그대로입니다.
-- [VirusTotal 결과 보기 (0.19.1 ZIP)](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- VirusTotal 결과: [0.19.2 실행 파일(.7z로 올림)](https://www.virustotal.com/gui/file/5788c1ee4abefbdcb58da2a4df14d2b9e7e43d9d68097d853ab10c064a31080b), [0.19.1 ZIP](https://www.virustotal.com/gui/file/786e5302057b87473a56c7f82de1cba77321ea825153ab47590c26a9e983254d)
+- 커밋할 때마다 GitHub의 Windows 서버가 이 소스로 빌드하고, 그날 정의 파일로 갱신한 Microsoft Defender로 검사합니다. [빌드 기록](https://github.com/SteveLeedw/Shieldillo/actions/workflows/build.yml)에서 볼 수 있습니다.
 - 소스가 공개되어 있으니 무엇을 하는 프로그램인지 직접 읽어 보거나 `.exe`를 직접 빌드할 수 있습니다.
-- 코드 서명과 백신 회사 오탐 신고를 준비하고 있습니다.
+- 코드 서명은 뒤에 할 일로 잡아 두었습니다.
 
 </details>
 
-**백신이 막거나 지우면 억지로 풀지 마세요.** 어떤 백신이 뭐라고 했는지만 [설문지](#의견-보내기)에 적어 주시면 됩니다. 그것도 꼭 필요한 시험 결과입니다.
+**백신이 막거나 지우면 억지로 풀지 마세요.** 어떤 백신이 뭐라고 했는지만 ["백신이 막음" 양식](https://github.com/SteveLeedw/Shieldillo/issues/new?template=antivirus.yml)이나 [설문지](#의견-보내기)에 적어 주시면 됩니다. 그것도 꼭 필요한 시험 결과입니다.
 
 ### 하지 않는 것
 
@@ -307,14 +314,14 @@ build.cmd
 **확인한 것** (0.19.2는 V3가 켜진 Windows 11 노트북에서. Defender가 켜진 Windows 11 PC에서는 0.18.0까지)
 
 - 자가 진단 611개 통과, 조치·복구 시험 8단계, 이동 추적 시험 8단계.
+- GitHub의 Windows 서버에서 소스를 새로 받아 빌드되고, 거기서도 자가 진단 611개가 통과합니다. 그 빌드를 Microsoft Defender로 검사하면 탐지가 없습니다.
 - 화면: 한국어·영어, 배율 150%(실제 화면)와 125%(그 배율인 것처럼 만든 창).
 - 의견 보내기(0.19.1로 확인): 프로그램에서 복사 → 설문지에 붙여 넣기 → 제출 → 응답 기록까지.
 
 **확인하지 못한 것**
 
 - **관리자 권한으로** PC 설정을 고치고 되돌리기. **'관리자 권한으로 다시 실행'을 눌러 설정을 고치는 것은 아직 권하지 않습니다.**
-- 0.19.x를 Defender가 켜진 PC에서 돌려 보지 못했습니다. 배율 100% 화면도 0.19.x로는 확인하지 못했습니다.
-- `git clone`으로 새로 받아 빌드하는 것은 아직 다른 PC에서 해 보지 못했습니다.
+- 0.19.x를 Defender 실시간 보호가 켜진 보통 PC에서 돌려 보지 못했습니다(위의 검사는 파일을 직접 검사한 것입니다). 배율 100% 화면도 0.19.x로는 확인하지 못했습니다.
 - Windows 10, 영어 Windows.
 - 문서가 아주 많은 PC에서 처음 '알아 두기'를 할 때 메모리를 400MB 넘게 쓰는 일이 있습니다.
 
@@ -324,10 +331,11 @@ build.cmd
 
 - 설문지: <https://docs.google.com/forms/d/e/1FAIpQLSekaUeVKZeDGUcIv5c9K5LXKr9vdCxCl1HUH3oD--QGx9Bgtg/viewform>
 - 프로그램을 실행조차 못 했다면 설문지로 바로 가서 그 내용만 적어 주셔도 됩니다.
-- 버그와 제안은 [Issues](https://github.com/SteveLeedw/Shieldillo/issues)에 올려 주세요.
+- 써 본 느낌과 질문은 [Discussions](https://github.com/SteveLeedw/Shieldillo/discussions)에 편하게 적어 주세요.
+- 버그, 잘못 잡은 것, 제안은 [Issues](https://github.com/SteveLeedw/Shieldillo/issues/new/choose)에 양식이 있습니다.
 
 도움이 됐다면 ⭐ 하나가 다른 분들이 찾는 데 도움이 됩니다.
 
 ### 라이선스
 
-[MIT](LICENSE). 함께 들어 있는 Pretendard 글꼴은 SIL Open Font License 1.1입니다([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
+[MIT](LICENSE). 함께 들어 있는 Pretendard 글꼴은 SIL Open Font License 1.1입니다([THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
